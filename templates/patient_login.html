@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Login</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="/">&larr; Back</a>
+,    <h1>Patient Login / Register</h1>
+    <div class="auth-forms">
+      <form method="POST" class="form-card login-form">
+        <h3>Login</h3>
+        <label>Username</label>
+        <input type="text" name="username" class="visible-input" required />
+        <label>Password</label>
+        <div class="pw-row">
+          <input type="password" id="login_password" name="password" maxlength="8" required />
+          <button type="button" class="pw-toggle" onclick="togglePassword('login_password', this)">Show</button>
+        </div>
+        <button type="submit">Login</button>
+        <p><a href="{{ url_for('patient_forgot') }}">Forgot password?</a></p>
+        <p>Don't have an account? <a href="{{ url_for('patient_register') }}">Register here</a></p>
+      </form>
+    </div>
+
+    <div class="info-section">
+      <h2>Available Doctors</h2>
+      <p style="color: #666; margin-bottom: 16px;">Choose a specialist based on your medical query:</p>
+      <div class="doctor-info-list">
+        <div class="doctor-info-card">
+          <h3 style="color: #000; font-weight: 900;">Dr. Ananya</h3>
+          <p><strong style="color: #000; font-weight: 900;">Specialist:</strong> <span style="color: #000; font-weight: 700;">Cardiology</span></p>
+          <p><strong style="color: #000; font-weight: 900;">Available Times:</strong> <span style="color: #000; font-weight: 700;">09:00, 10:30, 14:00</span></p>
+        </div>
+        <div class="doctor-info-card">
+          <h3 style="color: #000; font-weight: 900;">Dr. Ravi</h3>
+          <p><strong style="color: #000; font-weight: 900;">Specialist:</strong> <span style="color: #000; font-weight: 700;">Neurology</span></p>
+          <p><strong style="color: #000; font-weight: 900;">Available Times:</strong> <span style="color: #000; font-weight: 700;">11:00, 13:30, 15:00</span></p>
+        </div>
+        <div class="doctor-info-card">
+          <h3 style="color: #000; font-weight: 900;">Dr. Meera</h3>
+          <p><strong style="color: #000; font-weight: 900;">Specialist:</strong> <span style="color: #000; font-weight: 700;">Pediatrics</span></p>
+          <p><strong style="color: #000; font-weight: 900;">Available Times:</strong> <span style="color: #000; font-weight: 700;">08:00, 12:00, 16:00</span></p>
+        </div>
+      </div>
+    </div>
+
+    <a class="link" href="/">Back to home</a>
+  </div>
+    <script>
+      function togglePassword(fieldId, btn) {
+        const f = document.getElementById(fieldId);
+        if (!f) return;
+        if (f.type === 'password') { f.type = 'text'; btn.textContent = 'Hide'; }
+        else { f.type = 'password'; btn.textContent = 'Show'; }
+      }
+    </script>
+</body>
+</html>

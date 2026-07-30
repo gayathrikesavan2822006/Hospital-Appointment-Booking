@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify OTP</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="{{ url_for('patient_login') }}">&larr; Back</a>
+    <h1>Enter OTP</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-list">
+          {% for category, msg in messages %}
+            <div class="flash {{ category }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <p>An OTP was sent to the mobile number on file for {{ patient.name }}.</p>
+    <form method="POST" class="form-card">
+      <label>OTP</label>
+      <input type="text" name="otp" required />
+      <label>New Password</label>
+      <input type="password" name="new_password" required />
+      <button type="submit">Set Password</button>
+    </form>
+  </div>
+</body>
+</html>

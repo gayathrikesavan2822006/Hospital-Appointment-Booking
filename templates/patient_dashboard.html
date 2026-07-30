@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Booking</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <a class="back-link" href="/">&larr; Back</a>
+    <h1>Welcome, {{ patient.name }}</h1>
+    {% if notifications %}
+      <div class="status-banner">
+        <strong>Appointment Update</strong>
+        {% for item in notifications %}
+          <div class="status-message">{{ item.message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="notification-box">
+      <div class="bell-row">
+        <span class="bell">!</span>
+        <strong>{{ notifications|length }} notification{% if notifications|length != 1 %}s{% endif %}</strong>
+      </div>
+      {% if notifications %}
+        <ul>
+          {% for item in notifications %}
+            <li class="notif-item">{{ item.message }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-note">No appointment updates yet.</p>
+      {% endif %}
+    </div>
+    {% if patient.appointments %}
+      <h2>My Appointments</h2>
+      <div class="appointments">
+        {% for appointment in patient.appointments %}
+          <div class="card appointment-card">
+            <h3>{{ appointment.doctor.name }}</h3>
+            <p>Time: {{ appointment.time|format_time }}</p>
+            <div class="status-pill {{ appointment.status }}">Status: {{ appointment.status|upper }}</div>
+            <form method="POST" action="{{ url_for('cancel_appointment', appointment_id=appointment.id) }}">
+              <button type="submit" class="cancel-btn">Cancel</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    <p>Age: {{ patient.age or 'N/A' }}</p>
+    <p><strong>Your Medical Query:</strong> {{ patient.medical_query or 'No specific query' }}</p>
+
+    {% if matched_doctors %}
+      <h2>Recommended Doctors (Match Your Query)</h2>
+      <div class="doctor-list">
+        {% for doctor in matched_doctors %}
+          <div class="card doctor-card matched-doctor">
+            <div class="match-badge">Matched</div>
+            <h3>{{ doctor.name }}</h3>
+            <p><strong>Specialist:</strong> {{ doctor.specialist or 'General' }}</p>
+            <p>Available slots:</p>
+            {% if doctor.slots_list() %}
+              <form method="POST" action="{{ url_for('book') }}">
+                <input type="hidden" name="patient_id" value="{{ patient.id }}" />
+                <input type="hidden" name="doctor_id" value="{{ doctor.id }}" />
+                <select name="slot" required>
+                  {% for slot in doctor.slots_list() %}
+                    <option value="{{ slot }}">{{ slot|format_time }}</option>
+                  {% endfor %}
+                </select>
+                <button type="submit" class="btn-matched">Book Now</button>
+              </form>
+            {% else %}
+              <p class="no-slots">No available slots.</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <h2>Available Doctors</h2>
+    <div class="doctor-list">
+      {% if all_doctors %}
+        {% for doctor in all_doctors %}
+          <div class="card doctor-card">
+            <h3>Dr. {{ doctor.name }}</h3>
+            <p><strong>Specialist:</strong> {{ doctor.specialist or 'General' }}</p>
+            <p><strong>Available Times:</strong>
+              {% if doctor.slots_list() %}
+                {{ doctor.slots_list()|join(', ') }}
+              {% else %}
+                No available times
+              {% endif %}
+            </p>
+            {% if doctor.slots_list() %}
+              <form method="POST" action="{{ url_for('book') }}">
+                <input type="hidden" name="patient_id" value="{{ patient.id }}" />
+                <input type="hidden" name="doctor_id" value="{{ doctor.id }}" />
+                <select name="slot" required>
+                  {% for slot in doctor.slots_list() %}
+                    <option value="{{ slot }}">{{ slot|format_time }}</option>
+                  {% endfor %}
+                </select>
+                <button type="submit">Book Appointment</button>
+              </form>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No doctors are registered yet.</p>
+      {% endif %}
+    </div>
+
+    <a class="link" href="{{ url_for('patient_appointments', patient_id=patient.id) }}">View my appointments</a>
+  </div>
+</body>
+</html>

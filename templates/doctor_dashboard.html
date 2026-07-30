@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <a class="back-link" href="/">&larr; Back</a>
+    <h1>Dr. {{ doctor.name }}</h1>
+    {% if pending_appointments %}
+      <div class="status-banner">
+        <strong>New Appointment Request</strong>
+        {% for item in pending_appointments %}
+          <div class="status-message pending">{{ item.patient.name }} requested {{ item.time }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="notification-box">
+      <div class="bell-row">
+        <span class="bell">!</span>
+        <strong>{{ pending_appointments|length }} pending request{% if pending_appointments|length != 1 %}s{% endif %}</strong>
+      </div>
+      {% if pending_appointments %}
+        <ul>
+          {% for item in pending_appointments %}
+            <li class="notif-item pending">{{ item.patient.name }} requested {{ item.time }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-note">No new requests.</p>
+      {% endif %}
+    </div>
+    <p>Specialist: {{ doctor.specialist or 'General' }}</p>
+    <h2>Available Appointments</h2>
+    {% if doctor.slots_list() %}
+      <ul class="slot-list">
+        {% for slot in doctor.slots_list() %}
+          <li>{{ slot }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No available slots yet.</p>
+    {% endif %}
+
+    {% if doctor.appointments %}
+      <div class="notice">New booking: {{ (doctor.appointments|last).patient.name }} at {{ (doctor.appointments|last).time }}</div>
+    {% endif %}
+
+    <h2>Booked Appointments</h2>
+    {% if doctor.appointments %}
+      <div class="appointments">
+        {% for appointment in doctor.appointments %}
+          <div class="card appointment-card">
+            <h3>{{ appointment.patient.name }}</h3>
+            <p>Time: {{ appointment.time }}</p>
+            <div class="status-pill {{ appointment.status }}">Status: {{ appointment.status|upper }}</div>
+            {% if appointment.status == 'pending' %}
+              <div class="action-buttons">
+                <form method="POST" action="{{ url_for('update_appointment', appointment_id=appointment.id, decision='accept') }}" style="display:inline-block; margin-right: 8px;">
+                  <button type="submit">Accept</button>
+                </form>
+                <form method="POST" action="{{ url_for('update_appointment', appointment_id=appointment.id, decision='reject') }}" style="display:inline-block;">
+                  <button type="submit" class="cancel-btn">Reject</button>
+                </form>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>No appointments have been booked yet.</p>
+    {% endif %}
+
+    <a class="link" href="/">Back to Home</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Profile</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="{{ url_for('patient_login') }}">&larr; Back</a>
+    <h1>Complete Your Profile</h1>
+    <form method="POST" class="form-card">
+      <label>Full Name</label>
+      <input type="text" name="name" value="{{ patient.name or '' }}" required />
+      <label>Age</label>
+      <input type="number" name="age" min="1" value="{{ patient.age or '' }}" />
+      <label>Mobile Number</label>
+      <input type="text" name="mobile" value="{{ patient.mobile or '' }}" />
+      <label>Medical Query / Concern</label>
+      <textarea name="query" rows="4" placeholder="e.g., Heart pain, Headaches, Fever...">{{ patient.medical_query or '' }}</textarea>
+      <button type="submit">Save Profile</button>
+    </form>
+  </div>
+</body>
+</html>

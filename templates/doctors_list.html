@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registered Doctors</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="/">&larr; Back</a>
+    <h1>All Registered Doctors</h1>
+
+    {% if doctors %}
+      <div class="doctors-grid">
+        {% for doctor in doctors %}
+          <div class="doctor-detail-card">
+            <div class="doctor-header">
+              <h2>Dr. {{ doctor.name }}</h2>
+              <span class="specialist-badge">{{ doctor.specialist or 'General' }}</span>
+            </div>
+            
+            <div class="doctor-info">
+              <p><strong>Specialist:</strong> {{ doctor.specialist or 'Not specified' }}</p>
+              <p><strong>Total Appointments:</strong> {{ doctor.appointments|length }}</p>
+              <p><strong>Pending:</strong> {{ doctor.appointments|selectattr('status', 'equalto', 'pending')|list|length }}</p>
+              <p><strong>Accepted:</strong> {{ doctor.appointments|selectattr('status', 'equalto', 'accepted')|list|length }}</p>
+              <p><strong>Rejected:</strong> {{ doctor.appointments|selectattr('status', 'equalto', 'rejected')|list|length }}</p>
+            </div>
+
+            {% if doctor.appointments %}
+              <h3>Appointments</h3>
+              <div class="appointments-list">
+                {% for appointment in doctor.appointments %}
+                  <div class="appointment-item {{ appointment.status }}">
+                    <div class="appointment-info">
+                      <p><strong>Patient:</strong> {{ appointment.patient.name }}</p>
+                      <p><strong>Time:</strong> {{ appointment.time|format_time }}</p>
+                      <p><strong>Status:</strong> <span class="status-badge {{ appointment.status }}">{{ appointment.status|upper }}</span></p>
+                    </div>
+                    {% if appointment.status == 'pending' %}
+                      <div class="appointment-actions">
+                        <form method="POST" action="{{ url_for('update_appointment', appointment_id=appointment.id, decision='accept') }}" style="display:inline;">
+                          <button type="submit" class="accept-btn">Accept</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('update_appointment', appointment_id=appointment.id, decision='reject') }}" style="display:inline;">
+                          <button type="submit" class="reject-btn">Reject</button>
+                        </form>
+                      </div>
+                    {% endif %}
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <p class="no-appointments">No appointments yet.</p>
+            {% endif %}
+
+            <a href="{{ url_for('quick_doctor_login', doctor_id=doctor.id) }}" class="quick-login-btn">Quick Login</a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>No doctors registered yet.</p>
+    {% endif %}
+
+    <a class="link" href="/">Back to home</a>
+  </div>
+</body>
+</html>

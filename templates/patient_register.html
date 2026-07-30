@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="{{ url_for('patient_login') }}">&larr; Back</a>
+    <h1>Create Account</h1>
+    <form method="POST" class="form-card" id="registerForm" onsubmit="return validateRegister()">
+      <label>Username</label>
+      <input type="text" name="reg_username" required />
+      <label>Password</label>
+      <div class="pw-row">
+        <input type="password" id="reg_password" name="reg_password" maxlength="8" required />
+        <button type="button" class="pw-toggle" onclick="togglePassword('reg_password', this)">Show</button>
+      </div>
+      <label>Confirm Password</label>
+      <div class="pw-row">
+        <input type="password" id="confirm_password" name="confirm_password" maxlength="8" required />
+        <button type="button" class="pw-toggle" onclick="togglePassword('confirm_password', this)">Show</button>
+      </div>
+      <p class="hint">Create a password with at most 8 characters, include at least 1 uppercase letter and 1 number.</p>
+      <button type="submit">Create Account</button>
+    </form>
+
+    <script>
+      function togglePassword(fieldId, btn) {
+        const f = document.getElementById(fieldId);
+        if (!f) return;
+        if (f.type === 'password') { f.type = 'text'; btn.textContent = 'Hide'; }
+        else { f.type = 'password'; btn.textContent = 'Show'; }
+      }
+
+      function validateRegister(){
+        const pw = document.getElementById('reg_password').value;
+        const confirm = document.getElementById('confirm_password').value;
+        if(pw !== confirm){ alert('Passwords do not match.'); return false; }
+        if(pw.length < 4 || pw.length > 8){ alert('Password must be between 4 and 8 characters.'); return false; }
+        if(!/[A-Z]/.test(pw)){ alert('Password must include at least one uppercase letter.'); return false; }
+        if(!/\d/.test(pw)){ alert('Password must include at least one number.'); return false; }
+        return true;
+      }
+    </script>
+  </div>
+</body>
+</html>

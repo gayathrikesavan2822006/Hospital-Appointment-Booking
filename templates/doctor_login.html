@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Login</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="/">&larr; Back</a>
+    <h1>Doctor Login</h1>
+    
+    <div class="tabs-container">
+      <button class="tab-button active" onclick="showTab('login-tab')">Login</button>
+      <button class="tab-button" onclick="showTab('doctors-tab')">View Doctors</button>
+    </div>
+
+    <div id="login-tab" class="tab-content">
+      <form method="POST" class="form-card">
+        <label>Name</label>
+        <input type="text" name="name" required />
+        <label>Specialist</label>
+        <input type="text" name="specialist" placeholder="e.g. Cardiology" />
+        <label>Available slots</label>
+        <input type="text" name="slots" placeholder="e.g. 09:00,10:30,14:00" />
+        <button type="submit">Continue</button>
+      </form>
+    </div>
+
+    <div id="doctors-tab" class="tab-content" style="display: none;">
+      <div class="info-section">
+        <h2>Registered Doctors - Quick Login</h2>
+        <div class="doctor-info-list">
+          <div class="doctor-info-card">
+            <h3>Dr. Ananya</h3>
+            <p><strong>Specialist:</strong> Cardiology</p>
+            <p><strong>Available Slots:</strong> 09:00, 10:30, 14:00</p>
+            <a href="{{ url_for('quick_doctor_login', doctor_id=1) }}" class="quick-login-btn">Quick Login</a>
+          </div>
+          <div class="doctor-info-card">
+            <h3>Dr. Ravi</h3>
+            <p><strong>Specialist:</strong> Neurology</p>
+            <p><strong>Available Slots:</strong> 11:00, 13:30, 15:00</p>
+            <a href="{{ url_for('quick_doctor_login', doctor_id=2) }}" class="quick-login-btn">Quick Login</a>
+          </div>
+          <div class="doctor-info-card">
+            <h3>Dr. Meera</h3>
+            <p><strong>Specialist:</strong> Pediatrics</p>
+            <p><strong>Available Slots:</strong> 08:00, 12:00, 16:00</p>
+            <a href="{{ url_for('quick_doctor_login', doctor_id=3) }}" class="quick-login-btn">Quick Login</a>
+          </div>
+        </div>
+        <p class="info-note">Click "Quick Login" to access your dashboard immediately.</p>
+      </div>
+    </div>
+
+    <a class="link" href="/">Back to home</a>
+  </div>
+
+  <script>
+    function showTab(tabName) {
+      const tabs = document.querySelectorAll('.tab-content');
+      const buttons = document.querySelectorAll('.tab-button');
+      
+      tabs.forEach(tab => tab.style.display = 'none');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      
+      document.getElementById(tabName).style.display = 'block';
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>
